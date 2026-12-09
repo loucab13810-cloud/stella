@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pour Stella 💖</title>
+<style>
+  :root{--bg:#fbe9ee;--paper:#fffaf6;--ink:#4a2433;--rose:#d94f7a;--rose-dark:#b73a63;--flap:#f3b8c9;--body:#f7cbd8}
+  @media (prefers-color-scheme:dark){:root{--bg:#2a1620;--paper:#3a2230;--ink:#fbe9ee;--rose:#ef7da1;--rose-dark:#d94f7a;--flap:#8c3a56;--body:#a14766}}
+  *{box-sizing:border-box}
+  html,body{margin:0;min-height:100%}
+  body{background:var(--bg);color:var(--ink);font-family:Georgia,'Times New Roman',serif;display:flex;flex-direction:column;align-items:center;padding:28px 18px 48px}
+  h1{font-size:1.9rem;font-weight:normal;margin:8px 0 4px;text-align:center}
+  .sub{margin:0 0 28px;opacity:.8;text-align:center}
+  .envelope{position:relative;width:min(300px,80vw);height:200px;background:var(--body);border-radius:6px;cursor:pointer;border:0;padding:0;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+  .envelope .flap{position:absolute;left:0;top:0;width:100%;height:110px;background:var(--flap);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .6s ease;z-index:3}
+  .envelope .heart{position:absolute;left:50%;top:76px;transform:translateX(-50%);font-size:2rem;z-index:4;transition:opacity .3s}
+  .envelope.open .flap{transform:rotateX(180deg);z-index:0}
+  .envelope.open .heart{opacity:0}
+  .envelope:focus-visible,.again:focus-visible{outline:3px solid var(--rose);outline-offset:4px}
+  .hint{margin-top:18px;color:var(--rose-dark);font-style:italic}
+  .letter{display:none;max-width:560px;width:100%;margin-top:28px;background:var(--paper);border-radius:10px;padding:28px 24px;box-shadow:0 8px 24px rgba(0,0,0,.14);line-height:1.7;font-size:1.08rem}
+  .letter.show{display:block;animation:rise .8s ease both}
+  .letter p{margin:0 0 1.1em}
+  .letter .to{font-size:1.3rem;color:var(--rose-dark)}
+  .letter .sign{text-align:center;font-size:1.2rem;margin:1.4em 0 0;color:var(--rose-dark)}
+  @keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){.letter.show{animation:none}.envelope .flap{transition:none}}
+</style>
+</head>
+<body>
+<audio id="music" src="musique.mp3" loop preload="auto"></audio>
+
+<h1>Pour toi, Stella 💖</h1>
+<p class="sub">J'ai écrit ça juste pour toi…</p>
+
+<button class="envelope" id="env" aria-label="Ouvrir ton mot">
+  <div class="flap"></div>
+  <div class="heart">💌</div>
+</button>
+<div class="hint" id="hint">Touche l'enveloppe pour l'ouvrir</div>
+
+<article class="letter" id="letter">
+  <p class="to">Stella,</p>
+  <p>Il y a des choses que je n’ai jamais réussi à te dire en face, alors je les écris ici, juste pour toi.</p>
+  <p>Si on m’avait dit en mars que tu allais prendre autant de place dans ma vie, je ne l’aurais pas cru. Aujourd’hui, je pense à toi bien plus souvent que je ne l’avoue, et ce que je ressens pour toi va plus loin que tout ce que j’ai pu te dire jusque-là.</p>
+  <p>Je sais que ces derniers temps, je n’ai pas été assez présent, et je m’en veux. Tu mérites mieux que ça, et j’ai envie de me rattraper, pour de vrai.</p>
+  <p>J’aime ta gentillesse, ta façon de toujours penser aux autres, ton intelligence, ta culture (je suis encore choqué de ta perf sur Avignon), tes moments de folie, ton sourire. J’aime ta beauté, mais surtout ce que tu es à l’intérieur, ce cœur énorme que tu as.</p>
+  <p>Je serais même le genre de personne à mettre une photo de toi dans mon portefeuille, ou dans ma coque de téléphone, si tu le voulais.</p>
+  <p>Je tiens à toi énormément. Je voulais que tu le saches, sans pression et sans rien attendre : je serai là pour toi, de près comme de loin.</p>
+  <p class="sign">Je t’aime de fou. 💖</p>
+</article>
+
+<script>
+  var env=document.getElementById('env'),letter=document.getElementById('letter'),
+      hint=document.getElementById('hint'),music=document.getElementById('music');
+  env.addEventListener('click',function(){
+    env.classList.add('open');
+    hint.style.display='none';
+    setTimeout(function(){letter.classList.add('show');letter.scrollIntoView({behavior:'smooth',block:'start'});},450);
+    music.play().catch(function(){});
+  });
+</script>
+</body>
+</html>
